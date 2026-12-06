@@ -1,0 +1,25 @@
+{# Campo de formulário com erro que balança (transitions.dev: error state shake).
+   O erro do servidor aparece embaixo do campo certo (`campo` = 'nome' ou 'senha'). #}
+{% macro campo(id, nome, rotulo, tipo='text', autocomplete='', valor='', erro=None, campo_erro=None, autofocus=False, extra='') %}
+{% set com_erro = erro and campo_erro == id %}
+<div class="field t-input-wrap{% if com_erro %} is-error{% endif %}" data-field>
+    <label for="{{ id }}">{{ rotulo }}</label>
+    <div class="field__box t-input{% if com_erro %} is-error{% endif %}">
+        <input id="{{ id }}" type="{{ tipo }}" name="{{ nome }}" value="{{ valor or '' }}"
+               autocomplete="{{ autocomplete }}" required {{ extra|safe }}
+               {% if com_erro %}aria-invalid="true" aria-describedby="{{ id }}-erro"{% endif %}
+               {% if autofocus %}autofocus{% endif %}>
+        {% if tipo == 'password' %}
+        <button class="field__reveal" type="button" data-reveal-password
+                aria-controls="{{ id }}" aria-pressed="false">Mostrar</button>
+        {% endif %}
+    </div>
+    <p class="field__error t-error-msg" id="{{ id }}-erro" role="alert">{% if com_erro %}{{ erro }}{% endif %}</p>
+</div>
+{% endmacro %}
+
+{% macro enviar(texto, enviando) %}
+<button class="btn btn--primary btn--block" type="submit" data-submit data-sending="{{ enviando }}">
+    <span class="btn__label">{{ texto }}</span>
+</button>
+{% endmacro %}

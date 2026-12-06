@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+{% block title %}Início{% endblock %}
+
+{% set titulo = [
+    ('Informação', ''), ('clara', ''), ('para', ''), ('quem', ''),
+    ('já', ''), ('viveu', 'accent'), ('muito.', 'accent')
+] %}
+{% set atrasos = [0, 90, 170, 240, 300, 350, 390] %}
+
+{% set manifesto = "A internet ficou complicada demais. Letras miúdas, botões escondidos, anúncio pulando na tela. O InfoSênior faz o contrário: textos grandes, caminhos curtos e só o que importa para o seu dia." %}
+
+{% block content %}
+<main>
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+        <div class="container hero__grid">
+            <div class="hero__copy">
+                <p class="pill intro intro--fade">
+                    <span class="pill__dot" aria-hidden="true"></span>
+                    Hoje é {{ hoje }}
+                </p>
+
+                <h1 class="display" aria-label="Informação clara para quem já viveu muito.">
+                    {% for palavra, estilo in titulo %}
+                    <span class="mask" aria-hidden="true"><span class="word {{ estilo }}" style="--d: {{ atrasos[loop.index0] }}ms">{{ palavra }}</span></span>
+                    {% endfor %}
+                </h1>
+
+                <p class="hero__lead intro" style="--d: 300ms">
+                    {% if current_user.is_authenticated %}
+                    Bem-vindo de volta, <strong>{{ current_user.nome|capitalize }}</strong>. Notícias, documentos,
+                    lazer e saúde estão te esperando logo abaixo.
+                    {% else %}
+                    Notícias, documentos, lazer e saúde reunidos num só lugar, com letras grandes e sem complicação.
+                    {% endif %}
+                </p>
+
+                <div class="hero__ctas intro" style="--d: 380ms">
+                    {% if current_user.is_authenticated %}
+                    <a class="btn btn--primary btn--lg" href="{{ url_for('noticia') }}">Ler a notícia do dia <span class="btn__arrow" aria-hidden="true">→</span></a>
+                    {% else %}
+                    <a class="btn btn--primary btn--lg" href="{{ url_for('registrar') }}">Criar minha conta <span class="btn__arrow" aria-hidden="true">→</span></a>
+                    {% endif %}
+                    <a class="btn btn--ghost btn--lg" href="#secoes">Explorar o portal</a>
+                </div>
+            </div>
+
+            <div class="hero__art" aria-hidden="true">
+                <figure class="tile tile--1 intro intro--pop" style="--d: 200ms" data-parallax="0.06">
+                    <img src="{{ url_for('static', filename='images/lazer-parque.jpg') }}" alt="">
+                </figure>
+                <figure class="tile tile--2 intro intro--pop" style="--d: 260ms" data-parallax="-0.04">
+                    <img src="{{ url_for('static', filename='images/saude-alimentacao.jpg') }}" alt="">
+                </figure>
+                <figure class="tile tile--3 intro intro--pop" style="--d: 310ms" data-parallax="0.1">
+                    <img src="{{ url_for('static', filename='images/noticia-leitura.jpg') }}" alt="">
+                </figure>
+                <div class="sticker intro intro--fade" style="--d: 500ms">
+                    <span>feito com</span><strong>calma</strong><span>&amp; carinho</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+            {% for _ in range(2) %}
+            <ul>
+                <li>Notícias</li><li>✶</li><li>Documentos</li><li>✶</li>
+                <li>Entretenimento</li><li>✶</li><li>Saúde</li><li>✶</li>
+                <li>Letra grande</li><li>✶</li><li>Sem anúncios</li><li>✶</li>
+            </ul>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- ================= SEÇÕES ================= -->
+    <section class="section" id="secoes">
+        <div class="container">
+            <header class="section__head" data-reveal>
+                <p class="eyebrow">O portal</p>
+                <h2 class="h2">Quatro portas,<br><em>um só lugar.</em></h2>
+            </header>
+
+            {% set portas = [
+                {'num': '01', 'titulo': 'Notícias', 'texto': 'O que está acontecendo ao seu redor, explicado sem enrolação.', 'img': 'images/noticia-leitura.jpg', 'url': url_for('noticia')},
+                {'num': '02', 'titulo': 'Documentos', 'texto': secoes.documentos.resumo, 'img': secoes.documentos.imagem, 'url': url_for('secao', slug='documentos')},
+                {'num': '03', 'titulo': 'Entretenimento', 'texto': secoes.entretenimento.resumo, 'img': secoes.entretenimento.imagem, 'url': url_for('secao', slug='entretenimento')},
+                {'num': '04', 'titulo': 'Saúde', 'texto': secoes.saude.resumo, 'img': secoes.saude.imagem, 'url': url_for('secao', slug='saude')},
+            ] %}
+
+            <ul class="bento">
+                {% for p in portas %}
+                <li class="bento__item bento__item--{{ loop.index }}" data-reveal style="--d: {{ [0, 70, 120, 160][loop.index0] }}ms">
+                    <a class="door" href="{{ p.url }}" data-spotlight>
+                        <div class="door__media">
+                            <img src="{{ url_for('static', filename=p.img) }}" alt="" loading="lazy">
+                        </div>
+                        <div class="door__body">
+                            <span class="door__num">{{ p.num }}</span>
+                            <h3>{{ p.titulo }}</h3>
+                            <p>{{ p.texto }}</p>
+                        </div>
+                        <span class="door__arrow" aria-hidden="true">→</span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
+
+    <!-- ================= MANIFESTO (rolagem acende as palavras) ================= -->
+    <section class="manifesto">
+        <div class="container">
+            <p class="eyebrow eyebrow--light">Por que existimos</p>
+            <p class="manifesto__text">
+                {% for w in manifesto.split(' ') %}<span>{{ w }}</span> {% endfor %}
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= PRINCÍPIOS ================= -->
+    <section class="section">
+        <div class="container">
+            <header class="section__head" data-reveal>
+                <p class="eyebrow">Como pensamos</p>
+                <h2 class="h2">Feito para ler<br><em>sem óculos de grau.</em></h2>
+            </header>
+
+            <ol class="principles">
+                <li data-reveal style="--d: 0ms">
+                    <span class="principles__icon" aria-hidden="true">Aa</span>
+                    <h3>Letra grande de verdade</h3>
+                    <p>Todo o texto começa em 18 pixels, com bom contraste e espaço entre as linhas.</p>
+                </li>
+                <li data-reveal style="--d: 80ms">
+                    <span class="principles__icon" aria-hidden="true">◎</span>
+                    <h3>Sem anúncio, sem pegadinha</h3>
+                    <p>Nada pulando na tela, nenhum botão falso. O que parece botão é botão.</p>
+                </li>
+                <li data-reveal style="--d: 140ms">
+                    <span class="principles__icon" aria-hidden="true">↺</span>
+                    <h3>Difícil de errar</h3>
+                    <p>Ações sérias, como excluir a conta, pedem que você segure o botão. Nada some sem querer.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ================= ALERTA DE GOLPE ================= -->
+    <section class="container">
+        <aside class="warning" data-reveal>
+            <span class="warning__badge">Fique atento</span>
+            <p class="warning__text">Nenhum banco, INSS ou órgão público pede <em>senha, código ou foto do cartão</em> por telefone ou WhatsApp. Na dúvida, desligue e ligue você mesmo para o número oficial.</p>
+        </aside>
+    </section>
+
+    <!-- ================= PERGUNTAS ================= -->
+    <section class="section">
+        <div class="container faq-grid">
+            <header class="section__head" data-reveal>
+                <p class="eyebrow">Dúvidas comuns</p>
+                <h2 class="h2">Perguntas<br><em>frequentes.</em></h2>
+            </header>
+
+            <div class="faq" data-reveal>
+                <details name="faq">
+                    <summary>O InfoSênior é gratuito?</summary>
+                    <div class="faq__body"><p>Sim. Criar a conta e ler todo o conteúdo não custa nada.</p></div>
+                </details>
+                <details name="faq">
+                    <summary>Preciso de conta para usar?</summary>
+                    <div class="faq__body"><p>As seções de Documentos, Entretenimento e Saúde são abertas. A conta libera as notícias e guarda o seu nome para te receber.</p></div>
+                </details>
+                <details name="faq">
+                    <summary>Esqueci minha senha. E agora?</summary>
+                    <div class="faq__body"><p>Como o site não pede e-mail, não existe recuperação automática. Escreva a sua senha em um lugar seguro. Se perder, fale com a gente pelos contatos no fim da página.</p></div>
+                </details>
+                <details name="faq">
+                    <summary>Como falo com vocês?</summary>
+                    <div class="faq__body"><p>Pelo e-mail ou telefone que ficam no fim de toda página.</p></div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CTA ================= -->
+    {% if not current_user.is_authenticated %}
+    <section class="container">
+        <div class="cta" data-reveal>
+            <h2 class="cta__title">Pronto para<br><em>começar?</em></h2>
+            <a class="btn btn--sun btn--lg" href="{{ url_for('registrar') }}">Criar minha conta grátis <span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+    </section>
+    {% endif %}
+</main>
+{% endblock %}

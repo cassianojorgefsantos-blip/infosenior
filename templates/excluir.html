@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Excluir conta{% endblock %}
+
+{% block content %}
+<main class="auth">
+    <section class="panel">
+        <h1>Excluir conta</h1>
+        <p class="panel__lead">
+            Isso apaga a conta <strong>{{ usuario.nome }}</strong> para sempre.
+            Para confirmar, <strong>segure o botão</strong> até ele ficar todo vermelho.
+        </p>
+
+        {% if erro %}<div class="alert" role="alert">{{ erro }}</div>{% endif %}
+
+        <form method="POST" action="{{ url_for('deletar') }}" class="stack">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn--block hold" type="button" data-hold
+                    aria-describedby="hold-dica">
+                Segure para excluir
+                <span class="hold__fill" aria-hidden="true">Segure para excluir</span>
+            </button>
+            <span id="hold-dica" class="visually-hidden">Mantenha pressionado por dois segundos para confirmar.</span>
+            <a class="btn btn--ghost" href="{{ url_for('minhaconta') }}">Cancelar</a>
+        </form>
+    </section>
+</main>
+{% endblock %}

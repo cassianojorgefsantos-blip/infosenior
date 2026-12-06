@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Privacidade{% endblock %}
+{% block content %}
+<main class="article"><article class="article__inner">
+    <a class="back" href="{{ url_for('home') }}">← Voltar ao início</a>
+    <h1 class="display display--article">Política de privacidade</h1>
+    <div class="article__body">
+        <p>O InfoSênior é um projeto de estudo, publicado por Cassiano Jorge. Esta página explica, em poucas linhas, o que fazemos com os seus dados.</p>
+        <h2>O que guardamos</h2>
+        <p>Ao criar a conta, guardamos o <strong>nome de usuário</strong> e a <strong>senha</strong>. A senha é guardada de forma embaralhada (hash scrypt): nem nós conseguimos ler. Não pedimos e-mail, CPF, telefone nem endereço.</p>
+        <p>Usamos um cookie de sessão, necessário para manter você conectado, e o navegador guarda no seu aparelho o tamanho de letra que você escolheu. Não usamos anúncios nem ferramentas de rastreamento.</p>
+        <h2>Para que usamos</h2>
+        <p>Apenas para você entrar na sua conta e liberar as notícias. Não vendemos nem repassamos esses dados.</p>
+        <h2>Onde ficam</h2>
+        <p>Em um banco de dados PostgreSQL hospedado na Neon, e o site roda na Vercel. Por segurança, as tentativas de login que falharam ficam registradas por até 15 minutos (sem guardar o seu IP em texto aberto).</p>
+        <h2>Seus direitos</h2>
+        <p>Você pode apagar a conta a qualquer momento em <strong>Minha conta &rarr; Excluir conta</strong>; o nome e a senha são removidos na hora. Para qualquer dúvida, escreva para <a href="mailto:infoseniorempresa@gmail.com">infoseniorempresa@gmail.com</a>.</p>
+        <p><small>Atualizada em dezembro de 2026.</small></p>
+    </div>
+</article></main>
+{% endblock %}

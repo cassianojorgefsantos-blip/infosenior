@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% import "_campos.html" as c %}
+{% block title %}Entrar{% endblock %}
+
+{% block content %}
+<main class="auth">
+    <section class="panel">
+        <h1>Entrar</h1>
+        <p class="panel__lead">Que bom te ver de novo.</p>
+
+        <form method="POST" data-form novalidate>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            {{ c.campo('nome', 'nomeForm', 'Nome de usuário', autocomplete='username', valor=nome, erro=erro, campo_erro=campo, autofocus=not nome) }}
+            {{ c.campo('senha', 'senhaForm', 'Senha', tipo='password', autocomplete='current-password', erro=erro, campo_erro=campo, autofocus=nome) }}
+            {{ c.enviar('Entrar', 'Entrando…') }}
+        </form>
+
+        <div class="panel__links">
+            <a href="{{ url_for('esqueceu') }}">Esqueci minha senha</a>
+            <a href="{{ url_for('registrar') }}">Ainda não tenho conta</a>
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% import "_campos.html" as c %}
+{% block title %}Criar conta{% endblock %}
+
+{% block content %}
+<main class="auth">
+    <section class="panel">
+        <h1>Criar conta</h1>
+        <p class="panel__lead">Leva menos de um minuto.</p>
+
+        <form method="POST" data-form novalidate>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            {{ c.campo('nome', 'nomeForm', 'Nome de usuário', autocomplete='username', valor=nome, erro=erro, campo_erro=campo, autofocus=campo != 'senha', extra='maxlength="30"') }}
+            {{ c.campo('senha', 'senhaForm', 'Senha', tipo='password', autocomplete='new-password', erro=erro, campo_erro=campo, autofocus=campo == 'senha', extra='minlength="' ~ senha_min ~ '" maxlength="128"') }}
+            <p class="field__hint">Use pelo menos {{ senha_min }} letras ou números. Anote em lugar seguro: não há como recuperar a senha.</p>
+            <div class="check{% if erro and campo == 'aceito' %} is-error{% endif %}">
+                <input id="aceito" type="checkbox" name="aceito" required>
+                <label for="aceito">Li e aceito a <a href="{{ url_for('privacidade') }}" target="_blank" rel="noopener">política de privacidade</a>.</label>
+                {% if erro and campo == 'aceito' %}<p class="field__error" role="alert">{{ erro }}</p>{% endif %}
+            </div>
+            {{ c.enviar('Criar conta', 'Criando sua conta…') }}
+        </form>
+
+        <div class="panel__links">
+            <a href="{{ url_for('login') }}">Já tenho conta</a>
+        </div>
+    </section>
+</main>
+{% endblock %}

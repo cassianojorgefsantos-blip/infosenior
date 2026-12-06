@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3efe6">
+    <title>{% block title %}InfoSênior{% endblock %} · InfoSênior</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}" type="image/png">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+    <script src="{{ url_for('static', filename='js/boot.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topbar" data-topbar>
+        <div class="container topbar__inner">
+            <a class="brand" href="{{ url_for('home') }}" aria-label="InfoSênior, página inicial">
+                <img src="{{ url_for('static', filename='images/favicon2.png') }}" alt="">
+                <span>InfoSênior</span>
+            </a>
+
+            <div class="textsize" role="group" aria-label="Tamanho da letra">
+                <button type="button" class="textsize__btn" data-fs-step="-1" aria-label="Diminuir a letra">A<span aria-hidden="true">−</span></button>
+                <button type="button" class="textsize__btn textsize__btn--big" data-fs-step="1" aria-label="Aumentar a letra">A<span aria-hidden="true">+</span></button>
+            </div>
+
+            <nav class="nav" aria-label="Principal">
+                <a class="nav__link nav__link--wide" href="{{ url_for('noticia') }}">Notícias</a>
+                {% for slug, s in secoes.items() %}
+                <a class="nav__link nav__link--wide{% if slug == (request.view_args or {}).get('slug') %} is-current{% endif %}"
+                   href="{{ url_for('secao', slug=slug) }}">{{ s.titulo }}</a>
+                {% endfor %}
+                <a class="nav__link" href="#contato">Contato</a>
+
+                {% if current_user.is_authenticated %}
+                <div class="account">
+                    <button class="account__trigger" type="button"
+                            aria-haspopup="true" aria-expanded="false" data-account-trigger>
+                        <span class="account__avatar" aria-hidden="true">{{ current_user.nome[:1]|upper }}</span>
+                        <span class="account__name">{{ current_user.nome|capitalize }}</span>
+                    </button>
+                    <ul class="account__menu" data-account-menu hidden>
+                        <li><a href="{{ url_for('minhaconta') }}">Minha conta</a></li>
+                        <li><form method="POST" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">Sair</button></form></li>
+                        <li><hr></li>
+                        <li><a class="is-danger" href="{{ url_for('excluir_conta') }}">Excluir conta</a></li>
+                    </ul>
+                </div>
+                {% else %}
+                <a class="btn btn--ink btn--sm" href="{{ url_for('login') }}">Entrar</a>
+                {% endif %}
+
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-celular" data-menu-toggle>
+                    <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+                    <span class="menu-toggle__label">Menu</span>
+                </button>
+            </nav>
+
+            <div class="mobile-menu t-dropdown" id="menu-celular" data-origin="top-right" data-menu hidden>
+                <ul>
+                    <li><a href="{{ url_for('noticia') }}">Notícias <span aria-hidden="true">→</span></a></li>
+                    {% for slug, s in secoes.items() %}
+                    <li><a href="{{ url_for('secao', slug=slug) }}"{% if slug == (request.view_args or {}).get('slug') %} aria-current="page"{% endif %}>{{ s.titulo }} <span aria-hidden="true">→</span></a></li>
+                    {% endfor %}
+                    <li><a href="#contato">Contato <span aria-hidden="true">→</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+    {% if mensagens %}
+    <div class="toasts" aria-live="polite">
+        {% for tipo, m in mensagens %}
+        <div class="toast t-toast{% if tipo == 'info' %} toast--info{% endif %}" role="status" data-toast>
+            <span class="toast__icon" aria-hidden="true">
+                {% if tipo == 'info' %}<svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 11v6M12 7.2v.1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+                {% else %}<svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endif %}
+            </span>
+            <p>{{ m }}</p>
+            <button type="button" class="toast__close" aria-label="Fechar aviso" data-toast-close>×</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <div id="conteudo">
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="footer" id="contato">
+        <div class="container">
+            <div class="footer__top">
+                <div>
+                    <p class="eyebrow eyebrow--light">Fale conosco</p>
+                    <p class="footer__cta">Ficou com alguma dúvida?<br><em>A gente responde.</em></p>
+                </div>
+                <div class="footer__links">
+                    <a href="mailto:infoseniorempresa@gmail.com">infoseniorempresa@gmail.com</a>
+                    <a href="tel:+5581981399848">+55 (81) 98139-9848</a>
+                </div>
+            </div>
+            <p class="footer__wordmark" aria-hidden="true" data-reveal="clip">InfoSênior</p>
+            <div class="footer__bottom">
+                <div class="footer__credit">
+                    <small>Projeto criado em equipe no bootcamp da CESAR School &middot; versão publicada por Cassiano Jorge.</small>
+                    {# TODO (Cassiano): preencher os créditos do time (nomes de quem participou do bootcamp). #}
+                    <small><a href="{{ url_for('privacidade') }}">Privacidade</a> &middot; <a href="{{ url_for('creditos') }}">Créditos das imagens</a> &middot; <a href="https://projetos.cassianjo.com.br" rel="noopener">Mais projetos do Cassiano</a></small>
+                </div>
+                <a href="#conteudo">Voltar ao topo ↑</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

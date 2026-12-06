@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Minha conta{% endblock %}
+
+{% block content %}
+<main class="auth">
+    <section class="panel">
+        <div class="profile">
+            <img src="{{ url_for('static', filename='images/icone-perfil.svg') }}" alt="">
+            <div>
+                <h1>{{ usuario.nome|capitalize }}</h1>
+                <p>Usuário nº {{ usuario.id }}</p>
+            </div>
+        </div>
+
+        <div class="stack">
+            <a class="btn btn--primary" href="{{ url_for('home') }}">Voltar ao início</a>
+            <form method="POST" action="{{ url_for('logout') }}" class="stack">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn--ghost" type="submit">Sair da conta</button>
+            </form>
+        </div>
+
+        <div class="danger-zone">
+            <a href="{{ url_for('excluir_conta') }}">Excluir minha conta</a>
+        </div>
+    </section>
+</main>
+{% endblock %}

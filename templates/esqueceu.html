@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Esqueci a senha{% endblock %}
+
+{% block content %}
+<main class="auth">
+    <section class="panel">
+        <h1>Esqueci a senha</h1>
+        <p class="panel__lead">O InfoSênior não guarda e-mail, então não conseguimos confirmar que a conta é sua. Por segurança, não há troca automática de senha.</p>
+        <div class="stack">
+            <p>Você pode <strong>criar uma nova conta</strong> com outro nome de usuário, ou escrever para <a href="mailto:infoseniorempresa@gmail.com">infoseniorempresa@gmail.com</a> pedindo ajuda.</p>
+            <a class="btn btn--primary" href="{{ url_for('registrar') }}">Criar uma nova conta</a>
+            <a class="btn btn--ghost" href="{{ url_for('login') }}">Voltar para o login</a>
+        </div>
+    </section>
+</main>
+{% endblock %}

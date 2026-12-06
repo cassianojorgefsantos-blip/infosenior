@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ secao.titulo }}{% endblock %}
+
+{% block content %}
+<main>
+    <section class="page-hero">
+        <div class="container page-hero__grid">
+            <div>
+                <a class="back intro intro--fade" href="{{ url_for('home') }}#secoes">← Todas as seções</a>
+                <h1 class="display display--page intro" style="--d: 0ms">{{ secao.titulo }},<br><em>{{ secao.destaque }}.</em></h1>
+                <p class="hero__lead intro" style="--d: 120ms">{{ secao.resumo }}</p>
+            </div>
+            <figure class="page-hero__img intro intro--clip" style="--d: 80ms">
+                <img src="{{ url_for('static', filename=secao.imagem) }}" alt="">
+            </figure>
+        </div>
+    </section>
+
+    <section class="section section--tight">
+        <div class="container">
+            <ol class="guide">
+                {% for item in secao.itens %}
+                <li class="guide__item" data-reveal style="--d: {{ [0, 60, 100, 130][loop.index0] }}ms">
+                    <span class="guide__num">{{ '%02d' % loop.index }}</span>
+                    <div>
+                        <h2>{{ item.titulo }}</h2>
+                        <p>{{ item.texto }}</p>
+                    </div>
+                </li>
+                {% endfor %}
+            </ol>
+        </div>
+    </section>
+
+    <section class="section section--tight">
+        <div class="container">
+            <p class="eyebrow" data-reveal>Continue explorando</p>
+            <ul class="next">
+                {% for outro, s in secoes.items() if outro != slug %}
+                <li data-reveal style="--d: {{ loop.index0 * 70 }}ms">
+                    <a class="next__link" href="{{ url_for('secao', slug=outro) }}">
+                        <span>{{ s.titulo }}</span>
+                        <span class="next__arrow" aria-hidden="true">→</span>
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
+</main>
+{% endblock %}

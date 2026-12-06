@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Créditos das imagens{% endblock %}
+{% block content %}
+<main class="article"><article class="article__inner">
+    <a class="back" href="{{ url_for('home') }}">← Voltar ao início</a>
+    <h1 class="display display--article">Créditos das imagens</h1>
+    <div class="article__body">
+        <p>As fotos vêm do Wikimedia Commons, com licenças livres.</p>
+        <ul class="credits">
+            {% for c in fotos %}
+            <li><strong>{{ c.uso }}</strong> &mdash; <a href="{{ c.pagina }}" rel="noopener">{{ c.titulo }}</a>, de {{ c.autor }}. Licença: {{ c.licenca }}{% if c.alteracao %} ({{ c.alteracao }}){% endif %}.</li>
+            {% endfor %}
+        </ul>
+        <p>Fonte Open Sans (SIL Open Font License) e Fraunces (SIL Open Font License), hospedadas no próprio site. O ícone de perfil foi desenhado para o projeto.</p>
+        {# TODO (Cassiano): preencher aqui os créditos do time do bootcamp (nomes e funções). #}
+        <p><strong>Equipe do bootcamp:</strong> em breve.</p>
+    </div>
+</article></main>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Notícia{% endblock %}
+
+{% block content %}
+<div class="progress" aria-hidden="true"></div>
+<main class="article">
+    <article class="article__inner">
+        <a class="back intro intro--fade" href="{{ url_for('home') }}">← Voltar ao início</a>
+        <p class="eyebrow intro intro--fade">Dica do dia · Segurança</p>
+
+        <h1 class="display display--article intro" style="--d: 0ms">Golpe do falso atendente: como não cair e o que fazer se ligarem para você</h1>
+        <p class="article__lead intro" style="--d: 100ms">
+            Banco, INSS e órgãos públicos não pedem senha, código recebido por SMS nem foto do cartão por telefone ou WhatsApp. Veja o que fazer quando alguém pedir.
+        </p>
+
+        <figure class="article__cover intro intro--clip" style="--d: 160ms">
+            <img src="{{ url_for('static', filename='images/noticia-leitura.jpg') }}" alt="Homem idoso lendo jornal em um parque">
+        </figure>
+
+        <div class="article__body">
+            <p>Uma das fraudes mais comuns contra pessoas idosas começa com uma ligação: alguém se diz funcionário do banco, do INSS ou de uma loja e conta que "há um problema" com a sua conta ou com o seu benefício. A pessoa fala rápido, passa ar de urgência e pede dados para "resolver agora".</p>
+            <p><strong>Sinais de alerta.</strong> Pressa e ameaça ("sua conta será bloqueada hoje"); pedido de senha, código de segurança ou token; pedido para instalar um aplicativo; pedido de transferência ou Pix para "proteger" o dinheiro; promessa de prêmio ou desconto grande demais.</p>
+            <p><strong>O que fazer.</strong> Desligue sem discutir. Procure o número que está impresso no verso do seu cartão ou no site oficial e ligue você mesmo. Nenhuma instituição séria se incomoda que você confirme. Antes de qualquer decisão sobre dinheiro, converse com alguém de confiança da família.</p>
+            <p><strong>Se já passou algum dado.</strong> Ligue para o banco imediatamente e peça o bloqueio de cartão e acessos. Registre um boletim de ocorrência, que pode ser feito pela internet na delegacia virtual do seu estado. Para benefícios, a Central 135 do INSS atende ligações de segunda a sábado.</p>
+            <p>Lembre: dar a senha, mesmo para "ajudar", é como entregar a chave de casa. Na dúvida, desligue e confirme.</p>
+        </div>
+
+        <p class="article__source"><strong>Fonte:</strong> texto original do InfoSênior, com orientações gerais de segurança.</p>
+    </article>
+</main>
+{% endblock %}
