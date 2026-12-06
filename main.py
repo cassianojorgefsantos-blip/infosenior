@@ -65,6 +65,24 @@ lm.login_message_category = 'info'
 lm.session_protection = 'strong'
 
 
+_tabelas_prontas = False
+
+
+@app.before_request
+def garantir_tabelas():
+    """Cria as tabelas que faltam na primeira visita (seguro: só cria o que não existe).
+    Em serverless não há passo de instalação, então isso evita rodar um script à mão."""
+    global _tabelas_prontas
+    if _tabelas_prontas:
+        return
+    try:
+        db.create_all()
+        _tabelas_prontas = True
+    except Exception:  # outra instância pode ter criado ao mesmo tempo; tenta de novo no próximo pedido
+        db.session.rollback()
+        app.logger.exception('Falha ao criar as tabelas')
+
+
 @lm.user_loader
 def user_loader(id):
     return db.session.get(Usuario, int(id)) if str(id).isdigit() else None
