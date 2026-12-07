@@ -170,16 +170,16 @@ def secao(slug):
 FOTOS = [
     {'uso': 'Lazer (início e seção Entretenimento)', 'titulo': 'Couple relaxing in park.jpg',
      'pagina': 'https://commons.wikimedia.org/wiki/File:Couple_relaxing_in_park.jpg',
-     'autor': 'Rhoda Baer (National Cancer Institute)', 'licenca': 'domínio público', 'alteracao': 'recortada pelo layout'},
+     'autor': 'Rhoda Baer (National Cancer Institute)', 'licenca': 'domínio público', 'alteracao': 'recortada pelo layout, redimensionada e convertida para WebP'},
     {'uso': 'Saúde', 'titulo': 'Elderly Couple Eating.jpg',
      'pagina': 'https://commons.wikimedia.org/wiki/File:Elderly_Couple_Eating.jpg',
-     'autor': 'Bill Branson (National Cancer Institute)', 'licenca': 'CC0', 'alteracao': 'redimensionada'},
+     'autor': 'Bill Branson (National Cancer Institute)', 'licenca': 'CC0', 'alteracao': 'redimensionada e convertida para WebP'},
     {'uso': 'Documentos', 'titulo': 'Stapel - Akten.jpg',
      'pagina': 'https://commons.wikimedia.org/wiki/File:Stapel_-_Akten.jpg',
-     'autor': 'Pedemann', 'licenca': 'CC BY-SA 3.0', 'alteracao': 'redimensionada'},
+     'autor': 'Pedemann', 'licenca': 'CC BY-SA 3.0', 'alteracao': 'redimensionada e convertida para WebP'},
     {'uso': 'Notícias', 'titulo': 'Elderly Man Reading Newspaper - Dunavska Gradina Park - Silistra - Bulgaria',
      'pagina': 'https://commons.wikimedia.org/wiki/File:Elderly_Man_Reading_Newspaper_-_Dunavska_Gradina_Park_-_Silistra_-_Bulgaria_(43042424712).jpg',
-     'autor': 'Adam Jones', 'licenca': 'CC BY-SA 2.0', 'alteracao': 'redimensionada'},
+     'autor': 'Adam Jones', 'licenca': 'CC BY-SA 2.0', 'alteracao': 'redimensionada e convertida para WebP'},
 ]
 
 

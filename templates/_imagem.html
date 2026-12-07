@@ -1,0 +1,17 @@
+{# Foto responsiva: WebP em 640w/1200w com JPG de reserva. width/height evitam CLS. #}
+{% set _dim = {
+    'images/documentos-pilha.jpg': (1280, 726),
+    'images/lazer-parque.jpg': (1280, 1024),
+    'images/noticia-leitura.jpg': (1280, 960),
+    'images/saude-alimentacao.jpg': (1280, 853),
+} %}
+{% macro foto(caminho, sizes, alt='', prioridade=false, lazy=false) -%}
+{%- set base = caminho[:-4] -%}
+{%- set d = _dim[caminho] -%}
+<picture>
+    <source type="image/webp" sizes="{{ sizes }}"
+            srcset="{{ url_for('static', filename=base ~ '-640.webp') }} 640w, {{ url_for('static', filename=base ~ '-1200.webp') }} 1200w">
+    <img src="{{ url_for('static', filename=caminho) }}" alt="{{ alt }}" width="{{ d[0] }}" height="{{ d[1] }}" decoding="async"
+         {%- if prioridade %} fetchpriority="high"{% endif %}{% if lazy %} loading="lazy"{% endif %}>
+</picture>
+{%- endmacro %}

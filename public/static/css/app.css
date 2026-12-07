@@ -9,8 +9,10 @@
 
 @font-face {
   font-family: "Open Sans";
-  src: url("../fontes/Open_Sans/OpenSans-VariableFont_wdth,wght.ttf") format("truetype");
+  src: url("../fontes/opensans-latin-normal.woff2") format("woff2"),
+       url("../fontes/Open_Sans/OpenSans-VariableFont_wdth,wght.ttf") format("truetype");
   font-weight: 300 800;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212,U+2215,U+25CF,U+2736,U+FEFF,U+FFFD;
   font-display: swap;
 }
 
@@ -355,10 +357,12 @@ em {
 }
 .js .intro--fade { animation-name: intro-fade; animation-duration: 500ms; }
 .js .intro--pop { animation-name: intro-pop; animation-duration: 800ms; }
+.js .intro--soft { animation: intro-lift 500ms var(--ease-out) both; } /* só transform: texto visível desde o 1º quadro */
 .js .intro--clip { animation-name: intro-clip; animation-duration: 1000ms; animation-timing-function: var(--ease-in-out); }
 
 @keyframes intro-rise { from { opacity: 0; transform: translateY(16px); } }
 @keyframes intro-fade { from { opacity: 0; } }
+@keyframes intro-lift { from { transform: translateY(10px); } }
 @keyframes intro-pop { from { opacity: 0; transform: translateY(24px) scale(0.96); } }
 @keyframes intro-clip { from { clip-path: inset(100% 0 0 0 round var(--radius)); } }
 
@@ -446,6 +450,11 @@ em {
 .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 
 .hero__art { position: relative; height: 560px; }
+/* Em duas colunas, ancora a arte no topo (sem recentralizar quando a fonte troca) */
+@media (min-width: 901px) {
+  .hero__grid { align-items: start; }
+  .hero__art { margin-top: 3.3rem; }
+}
 
 .tile {
   position: absolute;
@@ -624,7 +633,7 @@ em {
     animation-timeline: view();
     animation-range: cover 20% cover 45%;
   }
-  @keyframes light-up { from { opacity: 0.18; } }
+  @keyframes light-up { from { opacity: 0.5; } } /* >= 4.5:1 sobre o fundo escuro */
 }
 
 /* ---------------- Princípios ---------------- */
@@ -982,6 +991,7 @@ em {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js .intro, .js .word, .js .panel { animation-name: intro-fade; animation-delay: 0ms; }
+  .js .intro--soft { animation: none; }
   .js [data-reveal] { transform: none; transition-delay: 0ms; }
   .js [data-reveal="clip"] { clip-path: none; }
   .marquee__track { animation: none; }

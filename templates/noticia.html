@@ -1,5 +1,7 @@
 {% extends "base.html" %}
+{% from "_imagem.html" import foto %}
 {% block title %}Notícia{% endblock %}
+{% block description %}Golpe do falso atendente: saiba reconhecer os sinais de alerta, o que fazer se ligarem para você e como agir se já passou algum dado.{% endblock %}
 
 {% block content %}
 <div class="progress" aria-hidden="true"></div>
@@ -14,7 +16,7 @@
         </p>
 
         <figure class="article__cover intro intro--clip" style="--d: 160ms">
-            <img src="{{ url_for('static', filename='images/noticia-leitura.jpg') }}" alt="Homem idoso lendo jornal em um parque">
+            {{ foto('images/noticia-leitura.jpg', '(max-width: 800px) 100vw, 760px', alt='Homem idoso lendo jornal em um parque', prioridade=true) }}
         </figure>
 
         <div class="article__body">

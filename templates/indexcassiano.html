@@ -1,5 +1,7 @@
 {% extends "base.html" %}
+{% from "_imagem.html" import foto %}
 {% block title %}Início{% endblock %}
+{% block description %}Notícias, documentos, lazer e saúde em um só lugar, com letras grandes e linguagem simples. O InfoSênior é um portal de informação clara para quem já viveu muito.{% endblock %}
 
 {% set titulo = [
     ('Informação', ''), ('clara', ''), ('para', ''), ('quem', ''),
@@ -26,7 +28,7 @@
                     {% endfor %}
                 </h1>
 
-                <p class="hero__lead intro" style="--d: 300ms">
+                <p class="hero__lead intro intro--soft">
                     {% if current_user.is_authenticated %}
                     Bem-vindo de volta, <strong>{{ current_user.nome|capitalize }}</strong>. Notícias, documentos,
                     lazer e saúde estão te esperando logo abaixo.
@@ -47,13 +49,13 @@
 
             <div class="hero__art" aria-hidden="true">
                 <figure class="tile tile--1 intro intro--pop" style="--d: 200ms" data-parallax="0.06">
-                    <img src="{{ url_for('static', filename='images/lazer-parque.jpg') }}" alt="">
+                    {{ foto('images/lazer-parque.jpg', '(max-width: 960px) 62vw, 345px', prioridade=true) }}
                 </figure>
                 <figure class="tile tile--2 intro intro--pop" style="--d: 260ms" data-parallax="-0.04">
-                    <img src="{{ url_for('static', filename='images/saude-alimentacao.jpg') }}" alt="">
+                    {{ foto('images/saude-alimentacao.jpg', '(max-width: 960px) 52vw, 290px') }}
                 </figure>
                 <figure class="tile tile--3 intro intro--pop" style="--d: 310ms" data-parallax="0.1">
-                    <img src="{{ url_for('static', filename='images/noticia-leitura.jpg') }}" alt="">
+                    {{ foto('images/noticia-leitura.jpg', '(max-width: 960px) 40vw, 225px') }}
                 </figure>
                 <div class="sticker intro intro--fade" style="--d: 500ms">
                     <span>feito com</span><strong>calma</strong><span>&amp; carinho</span>
@@ -95,7 +97,7 @@
                 <li class="bento__item bento__item--{{ loop.index }}" data-reveal style="--d: {{ [0, 70, 120, 160][loop.index0] }}ms">
                     <a class="door" href="{{ p.url }}" data-spotlight>
                         <div class="door__media">
-                            <img src="{{ url_for('static', filename=p.img) }}" alt="" loading="lazy">
+                            {{ foto(p.img, '(max-width: 560px) 100vw, (max-width: 960px) 50vw, 400px', lazy=true) }}
                         </div>
                         <div class="door__body">
                             <span class="door__num">{{ p.num }}</span>
